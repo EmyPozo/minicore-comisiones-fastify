@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= titulo %> | Mini Core Comisiones</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/public/css/estilos.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <nav class="navbar navbar-expand-md navbar-dark barra">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="/">Mini Core <span class="text-warning">Comisiones</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <% const enlaces = [
+               ['inicio', '/', 'Inicio'],
+               ['comisiones', '/comisiones', 'Calcular comisiones'],
+               ['vendedores', '/vendedores', 'Vendedores'],
+               ['ventas', '/ventas', 'Ventas'],
+               ['reglas', '/reglas', 'Reglas']
+             ]; %>
+          <% enlaces.forEach(([clave, url, texto]) => { %>
+            <li class="nav-item">
+              <a class="nav-link <%= paginaActiva === clave ? 'active' : '' %>" href="<%= url %>" <%- paginaActiva === clave ? 'aria-current="page"' : '' %>><%= texto %></a>
+            </li>
+          <% }) %>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <main class="container py-4 flex-grow-1">

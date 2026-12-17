@@ -1,0 +1,18 @@
+/* Estilos propios (Bootstrap hace la mayor parte) */
+body { background: #f4f6fa; }
+
+.barra { background: #1f2a44; }
+
+.hero {
+  background: linear-gradient(135deg, #1f2a44 0%, #34507f 100%);
+  color: #fff;
+}
+
+.tarjeta { border: 0; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); color: inherit; }
+a.tarjeta:hover { box-shadow: 0 4px 12px rgba(0, 0, 0, .12); }
+.tarjeta-destacada { background: #ffc107; }
+
+.card { border-radius: .75rem; }
+.card > .table-responsive:first-child { border-radius: .75rem; }
+
+.tabla-alta { max-height: 320px; overflow-y: auto; }

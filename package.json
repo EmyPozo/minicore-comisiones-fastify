@@ -1,0 +1,27 @@
+{
+  "name": "minicore-comisiones",
+  "version": "1.0.0",
+  "description": "Mini Core MVC: cálculo de comisiones de vendedores filtrando ventas por rango de fechas (Node.js + Fastify + SQLite + EJS)",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node src/database/seed.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "author": "Emily Pozo",
+  "license": "MIT",
+  "dependencies": {
+    "@fastify/formbody": "^9.0.2",
+    "@fastify/static": "^11.0.0",
+    "@fastify/view": "^12.0.1",
+    "better-sqlite3": "^13.2.0",
+    "bootstrap": "^5.3.9",
+    "ejs": "^7.0.2",
+    "fastify": "^5.12.10"
+  }
+}

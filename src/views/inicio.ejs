@@ -1,0 +1,56 @@
+<%- include('partials/cabecera') %>
+
+<section class="hero rounded-4 p-4 p-md-5 mb-4">
+  <h1 class="display-6 fw-semibold mb-2">Comisiones de vendedores por rango de fechas</h1>
+  <p class="lead mb-4">Elige una fecha de inicio y una de fin. El sistema suma lo que vendió cada vendedor en ese periodo y le aplica la regla de comisión que le corresponde.</p>
+  <a href="/comisiones" class="btn btn-warning btn-lg fw-semibold">Calcular comisiones</a>
+</section>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3">
+    <a href="/vendedores" class="card tarjeta h-100 text-decoration-none">
+      <div class="card-body">
+        <div class="text-muted small">Vendedores</div>
+        <div class="fs-2 fw-semibold"><%= totalVendedores %></div>
+      </div>
+    </a>
+  </div>
+  <div class="col-6 col-lg-3">
+    <a href="/ventas" class="card tarjeta h-100 text-decoration-none">
+      <div class="card-body">
+        <div class="text-muted small">Ventas registradas</div>
+        <div class="fs-2 fw-semibold"><%= totalVentas %></div>
+      </div>
+    </a>
+  </div>
+  <div class="col-6 col-lg-3">
+    <a href="/ventas" class="card tarjeta h-100 text-decoration-none">
+      <div class="card-body">
+        <div class="text-muted small">Monto total vendido</div>
+        <div class="fs-2 fw-semibold"><%= dinero(montoVentas) %></div>
+      </div>
+    </a>
+  </div>
+  <div class="col-6 col-lg-3">
+    <a href="/reglas" class="card tarjeta h-100 text-decoration-none">
+      <div class="card-body">
+        <div class="text-muted small">Reglas de comisión</div>
+        <div class="fs-2 fw-semibold"><%= totalReglas %></div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <h2 class="h5">¿Cómo se calcula?</h2>
+    <ol class="mb-0">
+      <li>Se filtran las ventas con fecha <strong>entre</strong> la fecha de inicio y la de fin (incluidas).</li>
+      <li>Se suma el total vendido por cada vendedor.</li>
+      <li>Se busca la regla con el <strong>monto mínimo más alto</strong> que ese total alcanza.</li>
+      <li>Comisión = total vendido × porcentaje de la regla ÷ 100. Si no alcanza ninguna regla, la comisión es $0.00.</li>
+    </ol>
+  </div>
+</div>
+
+<%- include('partials/pie') %>

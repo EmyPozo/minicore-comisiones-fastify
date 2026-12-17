@@ -1,0 +1,59 @@
+<%- include('../partials/cabecera') %>
+
+<h1 class="h3 mb-1">Reglas de comisión</h1>
+<p class="text-muted">A cada vendedor se le aplica la regla con el monto mínimo más alto que su total vendido alcanza.</p>
+<%- include('../partials/alertas') %>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card">
+      <div class="card-header bg-white fw-semibold">Nueva regla</div>
+      <div class="card-body">
+        <form method="POST" action="/reglas">
+          <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre</label>
+            <input type="text" class="form-control" id="nombre" name="nombre" maxlength="40" placeholder="Ej.: Platino" required>
+          </div>
+          <div class="mb-3">
+            <label for="montoMinimo" class="form-label">Monto mínimo vendido ($)</label>
+            <input type="number" class="form-control" id="montoMinimo" name="montoMinimo" min="0" step="0.01" required>
+          </div>
+          <div class="mb-3">
+            <label for="porcentaje" class="form-label">Porcentaje de comisión (%)</label>
+            <input type="number" class="form-control" id="porcentaje" name="porcentaje" min="0" max="100" step="0.01" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Guardar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light"><tr><th>ID</th><th>Nombre</th><th class="text-end">Desde (monto mínimo)</th><th class="text-end">%</th><th></th></tr></thead>
+          <tbody>
+            <% if (reglas.length === 0) { %>
+              <tr><td colspan="5" class="text-muted text-center py-3">No hay reglas.</td></tr>
+            <% } %>
+            <% reglas.forEach((r) => { %>
+              <tr>
+                <td><%= r.id %></td>
+                <td><%= r.nombre %></td>
+                <td class="text-end"><%= dinero(r.monto_minimo) %></td>
+                <td class="text-end"><%= r.porcentaje %>%</td>
+                <td class="text-end">
+                  <form method="POST" action="/reglas/<%= r.id %>/eliminar" onsubmit="return confirm('¿Eliminar esta regla?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/pie') %>
