@@ -2,8 +2,8 @@
 
 En este proyecto se explica cómo crear desde cero una aplicación **MVC con Node.js y Fastify** y cómo **filtrar ventas por un rango de fechas y calcular la comisión** de cada vendedor según unas reglas.
 
-🎥 **Video explicativo:** [PEGAR AQUÍ EL LINK DE LOOM O YOUTUBE](#)
-🌐 **Proyecto desplegado:** [PEGAR AQUÍ EL LINK DE RENDER](#)
+🎥 **Video explicativo:** [https://youtu.be/bMAkF8jJ2XU](#)
+🌐 **Proyecto desplegado:** [https://minicore-comisiones-fastify.onrender.com](#)
 
 ---
 
@@ -200,5 +200,5 @@ npm test
 
 **Emily Isabella Pozo Quinteros**
 Ingeniería en Software – Universidad de las Américas (UDLA)
-- Correo UDLA: emily.pozo@udla.edu.ec
+- Correo UDLA: emily.pozo.quinteros@udla.edu.ec
 - GitHub: [@EmyPozo](https://github.com/EmyPozo)
